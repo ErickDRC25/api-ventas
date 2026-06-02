@@ -1,6 +1,11 @@
 from sqlalchemy import create_engine,MetaData,Table
+from dotenv import load_dotenv
+import os
 
-engine=create_engine("mysql+pymysql://root:mysqladmin@localhost:3306/db_gestion_inventario_ventas")
+load_dotenv()
+
+DB_URL=os.getenv("DB_URL")
+engine=create_engine(DB_URL)
 metadata=MetaData()
 
 UsuarioTable=Table('usuarios',metadata,autoload_with=engine)
